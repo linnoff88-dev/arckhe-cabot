@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arckhe-inemacabot — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-inemacabot/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+.wrap a{color:#697B93}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
+.wrap li{margin:.4rem 0}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>arckhe-inemacabot</h1><p>Assistente pessoal para Telegram feito em Python. O bot:</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-inemacabot/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-inemacabot/guia/">Guia</a></div>
+<div class="wrap">
+<p><a href="capa/capa.png">![arckhe-inemacabot — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-inemacabot/)</p>
+<h1>InemacaBot</h1>
+<p>Assistente pessoal para Telegram feito em Python. O bot:</p>
+<ul>
+<li>aceita somente um usuário autorizado;</li>
+<li>responde mensagens de texto usando o Codex CLI autenticado na máquina;</li>
+<li>transcreve mensagens de voz e arquivos de áudio com o Groq;</li>
+<li>mantém um histórico curto em memória;</li>
+<li>divide respostas maiores que o limite do Telegram;</li>
+<li>oferece apenas os comandos <code>/start</code>, <code>/limpar</code> e <code>/ajuda</code>.</li>
+</ul>
+<h2>Como funciona</h2>
+<pre>
+Texto no Telegram ────────────────┐
+                                  ├─→ Codex CLI ─→ resposta no Telegram
+Voz/áudio ─→ Groq ─→ transcrição ┘
+</pre>
+<p>O bot não usa uma chave da API OpenAI. Ele executa <code>codex exec</code> com a</p>
+<p>autenticação da assinatura do Codex/ChatGPT já ativa no usuário do sistema. Cada</p>
+<p>consulta é efêmera, usa um diretório temporário vazio e deixa as ferramentas do</p>
+<p>modelo em sandbox somente leitura.</p>
+<p>O Codex continua sujeito aos limites de uso da assinatura. A chave do Groq é</p>
+<p>necessária somente para mensagens de voz ou áudio.</p>
+<h2>Pré-requisitos</h2>
+<ul>
+<li>Python 3.11 ou superior;</li>
+<li>Codex CLI instalado;</li>
+<li>uma assinatura com acesso ao Codex;</li>
+<li>um bot criado no Telegram;</li>
+<li>uma chave do Groq, se a transcrição de áudio for utilizada.</li>
+</ul>
+<p>Confira os comandos:</p>
+<pre>
+python3 --version
+codex --version
+codex login status
+</pre>
+<p>Se o Codex ainda não estiver autenticado, execute:</p>
+<pre>
+codex login
+</pre>
+<p>Conclua o acesso usando a mesma conta que possui a assinatura do Codex.</p>
+<h2>1. Criar o bot com o BotFather</h2>
+<p>1. Abra o Telegram e inicie uma conversa com <code>@BotFather</code>.</p>
+<p>2. Envie <code>/newbot</code>.</p>
+<p>3. Escolha o nome visível do bot.</p>
+<p>4. Escolha um username terminado em <code>bot</code>.</p>
+<p>5. Guarde o token entregue pelo BotFather.</p>
+<p>Não publique esse token e não o coloque diretamente no código.</p>
+<h2>2. Descobrir seu ID do Telegram</h2>
+<p>Envie qualquer mensagem ao bot recém-criado. Em seguida, substitua</p>
+<p><code>SEU_TOKEN</code> apenas no terminal e consulte as atualizações:</p>
+<pre>
+curl &quot;https://api.telegram.org/botSEU_TOKEN/getUpdates&quot;
+</pre>
+<p>No resultado, procure por:</p>
+<pre>
+{&quot;from&quot;:{&quot;id&quot;:123456789}}
+</pre>
+<p>O número de <code>from.id</code> é o valor de <code>TELEGRAM_ALLOWED_USER_ID</code>. Evite salvar o</p>
+<p>comando contendo o token no histórico do terminal; outra opção é usar</p>
+<p>temporariamente uma variável local:</p>
+<pre>
+read -rsp &quot;Token do Telegram: &quot; TELEGRAM_SETUP_TOKEN
+curl &quot;https://api.telegram.org/bot${TELEGRAM_SETUP_TOKEN}/getUpdates&quot;
+unset TELEGRAM_SETUP_TOKEN
+</pre>
+<h2>3. Instalar o projeto</h2>
+<p>Na raiz do projeto:</p>
+<pre>
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+</pre>
+<h2>4. Configurar o ambiente</h2>
+<p>Copie o exemplo:</p>
+<pre>
+cp .env.example .env
+chmod 600 .env
+</pre>
+<p>Edite <code>.env</code> e preencha inicialmente:</p>
+<pre>
+TELEGRAM_BOT_TOKEN=token_entregue_pelo_botfather
+TELEGRAM_ALLOWED_USER_ID=123456789
+</pre>
+<p>Para aceitar voz e áudio, preencha depois:</p>
+<pre>
+GROQ_API_KEY=sua_chave_do_groq
+</pre>
+<p>Configurações disponíveis:</p>
+<table>
+<tr><th>Variável</th><th>Obrigatória</th><th>Finalidade</th></tr>
+<tr><th>`TELEGRAM_BOT_TOKEN`</th><th>sim</th><th>Token entregue pelo BotFather</th></tr>
+<tr><th>`TELEGRAM_ALLOWED_USER_ID`</th><th>sim</th><th>Único usuário autorizado</th></tr>
+<tr><th>`CODEX_BINARY`</th><th>não</th><th>Executável do Codex; padrão `codex`</th></tr>
+<tr><th>`CODEX_MODEL`</th><th>não</th><th>Modelo solicitado ao Codex; vazio usa o padrão</th></tr>
+<tr><th>`CODEX_TIMEOUT_SECONDS`</th><th>não</th><th>Tempo máximo de uma resposta</th></tr>
+<tr><th>`HISTORY_MAX_EXCHANGES`</th><th>não</th><th>Quantidade de pares mantidos em memória</th></tr>
+<tr><th>`AI_SYSTEM_PROMPT`</th><th>não</th><th>Comportamento principal do assistente</th></tr>
+<tr><th>`GROQ_API_KEY`</th><th>para áudio</th><th>Chave usada somente na transcrição</th></tr>
+<tr><th>`GROQ_TRANSCRIPTION_MODEL`</th><th>não</th><th>Padrão `whisper-large-v3-turbo`</th></tr>
+<tr><th>`GROQ_TRANSCRIPTION_LANGUAGE`</th><th>não</th><th>Idioma ISO-639-1; padrão `pt`</th></tr>
+<tr><th>`MAX_AUDIO_MB`</th><th>não</th><th>Limite local antes do envio ao Groq</th></tr>
+</table>
+<p>O arquivo <code>.env</code> é ignorado pelo Git.</p>
+<h2>5. Iniciar o bot</h2>
+<p>Com o ambiente virtual ativado:</p>
+<pre>
+python bot.py
+</pre>
+<p>O processo continuará ativo por long polling. Para encerrar, pressione</p>
+<p><code>Ctrl+C</code>.</p>
+<h2>6. Testar a integração</h2>
+<p>Execute primeiro os testes locais:</p>
+<pre>
+python -m unittest discover -v
+</pre>
+<p>Depois, no Telegram:</p>
+<p>1. envie <code>/start</code>;</p>
+<p>2. envie uma pergunta curta;</p>
+<p>3. faça uma pergunta relacionada para confirmar o histórico;</p>
+<p>4. envie <code>/limpar</code> e confirme que o contexto foi apagado;</p>
+<p>5. envie uma mensagem por outra conta e confirme que não há resposta;</p>
+<p>6. depois de configurar o Groq, envie uma mensagem de voz.</p>
+<p>Os erros básicos aparecem no terminal, sem registrar os tokens.</p>
+<h2>7. Manter o bot ativo em uma VPS</h2>
+<p>Primeiro descubra os caminhos absolutos:</p>
+<pre>
+pwd
+command -v codex
+</pre>
+<p>Coloque o caminho retornado por <code>command -v codex</code> em <code>CODEX_BINARY</code> no <code>.env</code>.</p>
+<p>O serviço precisa executar com o mesmo usuário Linux que realizou <code>codex login</code>.</p>
+<p>Crie <code>/etc/systemd/system/arckhecabot.service</code>:</p>
+<pre>
+[Unit]
+Description=Assistente pessoal do Telegram
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=SEU_USUARIO
+WorkingDirectory=/CAMINHO/ABSOLUTO/arckhecabot
+EnvironmentFile=/CAMINHO/ABSOLUTO/arckhecabot/.env
+ExecStart=/CAMINHO/ABSOLUTO/arckhecabot/.venv/bin/python bot.py
+Restart=on-failure
+RestartSec=5
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
+</pre>
+<p>Ative o serviço:</p>
+<pre>
+sudo systemctl daemon-reload
+sudo systemctl enable --now arckhecabot
+sudo systemctl status arckhecabot
+</pre>
+<p>Para acompanhar os registros:</p>
+<pre>
+sudo journalctl -u arckhecabot -f
+</pre>
+<h2>Solução de problemas</h2>
+<h3>O bot não inicia</h3>
+<p>Confira as variáveis obrigatórias e o ID numérico:</p>
+<pre>
+source .venv/bin/activate
+python bot.py
+</pre>
+<h3>O Telegram responde com erro genérico</h3>
+<p>Verifique a autenticação do Codex no mesmo usuário que executa o bot:</p>
+<pre>
+codex login status
+</pre>
+<p>Confira também o caminho configurado em <code>CODEX_BINARY</code> e os logs do processo.</p>
+<h3>A mensagem de voz não funciona</h3>
+<p>Confirme que <code>GROQ_API_KEY</code> foi definida e reinicie o bot. O projeto usa o</p>
+<p>endpoint oficial de transcrição do Groq e, por padrão, o modelo</p>
+<p><code>whisper-large-v3-turbo</code>.</p>
+<h3>O contexto sumiu</h3>
+<p>O histórico é intencionalmente pequeno e fica somente na memória. Ele é apagado</p>
+<p>por <code>/limpar</code> e sempre que o processo é reiniciado.</p>
+<h2>Referências</h2>
+<ul>
+<li><a href="https://developers.openai.com/codex/cli">Codex CLI — execução não interativa</a></li>
+<li><a href="https://core.telegram.org/bots/api">Telegram Bot API</a></li>
+<li><a href="https://console.groq.com/docs/speech-to-text">Groq Speech to Text</a></li>
+</ul>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-inemacabot">arckhe-inemacabot</a></div>
+</body>
+</html>
