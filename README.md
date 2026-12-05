@@ -1,6 +1,6 @@
 [![arckhe-cabot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-cabot/)
 
-# InemacaBot
+# arckhecabot
 
 Assistente pessoal para Telegram feito em Python. O bot:
 
