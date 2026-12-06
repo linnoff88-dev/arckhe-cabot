@@ -1,7 +1,7 @@
 # Plano de implementação — Bot simples para Telegram
 
 Este plano segue o documento
-[`prompt_bot_telegram (1).md`](https://linnoff88-dev.github.io/arckhe-cabot/).md). Esta etapa é
+[`prompt_bot_telegram (1).md`](https://linnoff88-dev.github.io/arckhe-cabot/guia/).md). Esta etapa é
 exclusivamente de planejamento: nenhum código, dependência ou configuração do
 bot deve ser alterado antes da aprovação das decisões pendentes.
 
